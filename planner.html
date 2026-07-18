@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Academic Planner — Niimatullah Isa</title>
+<meta name="description" content="A small task management app to add, edit and delete academic tasks, with form validation and local storage." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">NI</span>
+      Niimatullah Isa
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="planner.html" class="active">Academic Planner</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Student Management</span>
+      <h1>Academic Planner</h1>
+      <p>Add, edit and track your school tasks and deadlines — everything is validated and saved automatically in this browser.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container planner-layout">
+
+      <!-- ===== TASK FORM ===== -->
+      <div class="planner-form-card">
+        <h3 id="formHeading">Add a New Task</h3>
+        <form id="taskForm" novalidate>
+          <input type="hidden" id="taskEditId" value="" />
+
+          <div class="form-field" id="field-title">
+            <label for="taskTitle">Task Title <span class="req">*</span></label>
+            <input type="text" id="taskTitle" name="taskTitle" placeholder="e.g. Submit Software Design assignment" maxlength="80" />
+            <span class="error-msg">Please enter a task title (at least 3 characters).</span>
+          </div>
+
+          <div class="form-field" id="field-date">
+            <label for="taskDate">Due Date <span class="req">*</span></label>
+            <input type="date" id="taskDate" name="taskDate" />
+            <span class="error-msg">Please choose a valid due date that isn't in the past.</span>
+          </div>
+
+          <div class="form-field" id="field-priority">
+            <label for="taskPriority">Priority <span class="req">*</span></label>
+            <select id="taskPriority" name="taskPriority">
+              <option value="">Select priority</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <span class="error-msg">Please select a priority level.</span>
+          </div>
+
+          <div class="form-field" id="field-category">
+            <label for="taskCategory">Category</label>
+            <select id="taskCategory" name="taskCategory">
+              <option value="Assignment">Assignment</option>
+              <option value="Exam">Exam</option>
+              <option value="Reading">Reading</option>
+              <option value="Project">Project</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="field-notes">
+            <label for="taskNotes">Notes (optional)</label>
+            <textarea id="taskNotes" name="taskNotes" maxlength="200" placeholder="Any extra detail about this task..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Add Task</button>
+            <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancel</button>
+          </div>
+          <p class="form-note" id="editingNote">You're editing an existing task.</p>
+        </form>
+      </div>
+
+      <!-- ===== TASK LIST ===== -->
+      <div>
+        <div class="planner-stats">
+          <div class="stat-box">
+            <div class="num" id="statTotal">0</div>
+            <div class="lbl">Total</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statPending">0</div>
+            <div class="lbl">Pending</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statCompleted">0</div>
+            <div class="lbl">Completed</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statOverdue">0</div>
+            <div class="lbl">Overdue</div>
+          </div>
+        </div>
+
+        <div class="planner-toolbar">
+          <div class="filter-tabs" id="filterTabs">
+            <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="pending">Pending</button>
+            <button type="button" data-filter="completed">Completed</button>
+            <button type="button" data-filter="overdue">Overdue</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="clearCompletedBtn">Clear Completed</button>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <span class="icon-circle">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m9 15 2 2 4-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="5" width="16" height="16" rx="2" stroke-width="2"/></svg>
+          </span>
+          <p><strong id="emptyStateText">No tasks yet.</strong><br>Add your first task using the form to get started.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">NI</span> Niimatullah Isa</div>
+        <p style="max-width:320px; font-size:0.9rem;">Software Engineering student at MIVA Online University, building a portfolio of clean, functional web projects.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Academic Planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:anfisaniimatullah@gmail.com">anfisaniimatullah@gmail.com</a></li>
+          <li><a href="tel:+2349099887766">+234 909 988 7766</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Niimatullah Isa. All rights reserved.</span>
+      <span>Student ID: 30070402 · Software Engineering</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>
